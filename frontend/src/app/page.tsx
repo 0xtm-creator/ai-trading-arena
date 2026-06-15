@@ -5,6 +5,7 @@ import { ArenaData, fetchArena, fetchLivePrice, AgentSignal } from "@/lib/api";
 import AgentCard from "@/components/AgentCard";
 import AgentDetailModal from "@/components/AgentDetailModal";
 import Leaderboard from "@/components/Leaderboard";
+import AutoDemo from "@/components/AutoDemo";
 import Commentary from "@/components/Commentary";
 import PriceChart from "@/components/PriceChart";
 
@@ -23,6 +24,7 @@ export default function Home() {
   const [agentConfigs, setAgentConfigs] = useState<Record<string, Record<string, number>>>({});
   const [backtestDays, setBacktestDays] = useState(90);
   const [symbol, setSymbol] = useState("BNB");
+  const [demoMode, setDemoMode] = useState(false);
 
   const COINS = [
     { symbol: "BNB", name: "BNB Chain" },
@@ -214,6 +216,10 @@ export default function Home() {
                 </span>
               </div>
             </div>
+            <button onClick={() => setDemoMode(true)}
+              className="px-4 py-2 text-sm bg-arena-gold hover:bg-yellow-400 text-black font-bold rounded-lg transition-all active:scale-95">
+              🎬 Demo
+            </button>
             <button onClick={() => { setLoading(true); loadData(); }}
               className="px-4 py-2 text-sm bg-arena-border hover:bg-gray-600 text-white rounded-lg transition-all active:scale-95">
               🔄 Refresh
@@ -312,6 +318,9 @@ export default function Home() {
             onClose={() => setSelectedAgent(null)}
           />
         )}
+
+        {/* Auto Demo Overlay */}
+        {demoMode && <AutoDemo onComplete={() => setDemoMode(false)} />}
 
         {/* Footer */}
         <footer className="text-center text-xs text-slate-400 pt-8 border-t border-arena-border space-y-1">
