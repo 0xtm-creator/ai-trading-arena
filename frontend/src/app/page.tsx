@@ -5,7 +5,6 @@ import { ArenaData, fetchArena, fetchLivePrice, AgentSignal } from "@/lib/api";
 import AgentCard from "@/components/AgentCard";
 import AgentDetailModal from "@/components/AgentDetailModal";
 import Leaderboard from "@/components/Leaderboard";
-import AutoDemo from "@/components/AutoDemo";
 import Commentary from "@/components/Commentary";
 import PriceChart from "@/components/PriceChart";
 
@@ -23,17 +22,7 @@ export default function Home() {
   const [selectedAgent, setSelectedAgent] = useState<AgentSignal | null>(null);
   const [agentConfigs, setAgentConfigs] = useState<Record<string, Record<string, number>>>({});
   const [backtestDays, setBacktestDays] = useState(90);
-  const [symbol, setSymbol] = useState("BNB");
-  const [demoMode, setDemoMode] = useState(false);
-
-  const COINS = [
-    { symbol: "BNB", name: "BNB Chain" },
-    { symbol: "BTC", name: "Bitcoin" },
-    { symbol: "ETH", name: "Ethereum" },
-    { symbol: "SOL", name: "Solana" },
-    { symbol: "XRP", name: "Ripple" },
-    { symbol: "DOGE", name: "Dogecoin" },
-  ];
+  const symbol = "BNB";
 
   const loadData = useCallback(async (days: number = 90, sym: string = "BNB") => {
     try {
@@ -56,9 +45,9 @@ export default function Home() {
 
   useEffect(() => {
     loadData(backtestDays, symbol);
-    const interval = setInterval(() => loadData(backtestDays, symbol), 60000);
+    const interval = setInterval(() => loadData(backtestDays), 60000);
     return () => clearInterval(interval);
-  }, [loadData, backtestDays, symbol]);
+  }, [loadData, backtestDays]);
 
   useEffect(() => {
     async function poll() {
@@ -178,17 +167,6 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-6">
-            {/* Coin Selector */}
-            <select
-              value={symbol}
-              onChange={(e) => { setSymbol(e.target.value); setLoading(true); }}
-              className="bg-arena-border text-white text-sm font-semibold px-3 py-2 rounded-lg border border-arena-border focus:outline-none focus:border-arena-gold cursor-pointer"
-            >
-              {COINS.map((c) => (
-                <option key={c.symbol} value={c.symbol}>{c.symbol} · {c.name}</option>
-              ))}
-            </select>
-
             <div className="text-right">
               <div className="text-xs text-gray-500 uppercase tracking-wider">{data.symbol}/USD</div>
               <div className={`text-xl font-bold font-mono transition-colors duration-500 ${
@@ -216,10 +194,6 @@ export default function Home() {
                 </span>
               </div>
             </div>
-            <button onClick={() => setDemoMode(true)}
-              className="px-4 py-2 text-sm bg-arena-gold hover:bg-yellow-400 text-black font-bold rounded-lg transition-all active:scale-95">
-              🎬 Demo
-            </button>
             <button onClick={() => { setLoading(true); loadData(); }}
               className="px-4 py-2 text-sm bg-arena-border hover:bg-gray-600 text-white rounded-lg transition-all active:scale-95">
               🔄 Refresh
@@ -318,9 +292,6 @@ export default function Home() {
             onClose={() => setSelectedAgent(null)}
           />
         )}
-
-        {/* Auto Demo Overlay */}
-        {demoMode && <AutoDemo onComplete={() => setDemoMode(false)} />}
 
         {/* Footer */}
         <footer className="text-center text-xs text-slate-400 pt-8 border-t border-arena-border space-y-1">
