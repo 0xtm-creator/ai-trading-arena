@@ -1,0 +1,28 @@
+AI Trading Arena — Demo Tour Subtitles
+========================================
+
+1. Welcome to AI Trading Arena — 3 autonomous AI agents battle on live BNB Chain market data. No human intervention, pure algorithmic combat.
+
+2. Professor Alpha: the disciplined quant. Analyzes RSI, MACD, and Bollinger Bands with mathematical precision. No emotion, just numbers.
+
+3. Madame Contrarian: the fearless rebel. She buys when the crowd panics and sells when they celebrate — pure Fear & Greed inversion strategy.
+
+4. Deep Blue: the whale tracker. Monitors on-chain volume anomalies and follows smart money flows across BNB Chain.
+
+5. Click any agent card to open the full detail view — complete trade journal with every entry and exit logged transparently.
+
+6. Total return, Sharpe ratio, win rate, max drawdown, and every individual trade — date, price, value, profit and loss.
+
+7. Close the detail panel. Now the Arena Leaderboard — ELO ratings, agents compete in pairwise matchups like chess grandmasters.
+
+8. ELO rankings with win/loss records and Sharpe ratios — crowning the undisputed algorithmic champion of the arena.
+
+9. Toggle the backtest window: watch strategies re-optimize in real-time across 30, 60, 90, or 180 days of market history.
+
+10. Now extend to 180 days — see how each agent performs across full market cycles, from bull runs to bear winters.
+
+11. Live equity curves with buy/sell markers for every agent. Watch capital grow — or shrink — in real-time simulation.
+
+12. Live Binance price feed updates every 10 seconds. Fear & Greed Index tracks market sentiment in real-time.
+
+13. AI Trading Arena — turning quantitative strategy into a spectator sport. Built on BNB Chain with CoinMarketCap and Trust Wallet.

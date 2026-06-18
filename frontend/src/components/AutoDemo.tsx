@@ -108,8 +108,8 @@ export default function AutoDemo({ onComplete }: { onComplete: () => void }) {
       </div>
 
       {/* Top-right indicator */}
-      <div className="fixed top-4 right-4 z-[100] bg-arena-gold/90 text-black text-xs px-3 py-1.5 rounded-full font-bold animate-pulse">
-        🎬 AUTO DEMO
+      <div className="fixed top-4 right-4 z-[100] bg-arena-gold/90 text-black text-xs px-3 py-1.5 rounded-full font-bold">
+        🎬 TOUR
       </div>
     </>
   );

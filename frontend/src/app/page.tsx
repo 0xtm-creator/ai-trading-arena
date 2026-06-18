@@ -7,6 +7,7 @@ import AgentDetailModal from "@/components/AgentDetailModal";
 import Leaderboard from "@/components/Leaderboard";
 import Commentary from "@/components/Commentary";
 import PriceChart from "@/components/PriceChart";
+import AutoTour from "@/components/AutoTour";
 
 export default function Home() {
   // ─── ALL hooks declared first (React rule) ───
@@ -16,6 +17,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showIntro, setShowIntro] = useState(true);
+  const [tourMode, setTourMode] = useState(false);
   const [prevPrice, setPrevPrice] = useState<number | null>(null);
   const [priceFlash, setPriceFlash] = useState<"up" | "down" | null>(null);
   const [dataSource, setDataSource] = useState<"MOCK" | "LIVE">("MOCK");
@@ -66,6 +68,13 @@ export default function Home() {
   useEffect(() => {
     const timer = setTimeout(() => setShowIntro(false), 2200);
     return () => clearTimeout(timer);
+  }, []);
+
+  // Detect ?tour=1 for demo mode
+  useEffect(() => {
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tour") === "1") {
+      setTourMode(true);
+    }
   }, []);
 
   // Chart dates match actual equity curve length
@@ -159,6 +168,8 @@ export default function Home() {
             <div>
               <h1 className="text-lg font-bold text-white tracking-tight">AI Trading Arena</h1>
               <div className="flex items-center gap-2">
+                <span className="text-lg">🟡</span>
+                <span className="text-xs font-bold text-yellow-400">BNB Chain</span>
                 <span className={`inline-block w-1.5 h-1.5 rounded-full animate-pulse ${isLive ? "bg-green-400" : "bg-yellow-400"}`} />
                 <span className={`text-xs uppercase tracking-widest font-semibold ${isLive ? "text-green-400" : "text-yellow-400"}`}>
                   {isLive ? "LIVE · BINANCE" : "MOCK DATA"}
@@ -296,9 +307,10 @@ export default function Home() {
         {/* Footer */}
         <footer className="text-center text-xs text-slate-400 pt-8 border-t border-arena-border space-y-1">
           <p>AI Trading Arena · BNB Hack 2026 · Built with BNB Chain, CoinMarketCap & Trust Wallet</p>
-          <p>⚠️ Not financial advice. AI agents are simulated for demonstration purposes only.</p>
         </footer>
       </div>
+
+      {tourMode && <AutoTour onSkip={() => setTourMode(false)} />}
     </main>
   );
 }
